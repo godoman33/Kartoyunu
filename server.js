@@ -60,8 +60,8 @@ if(pathname === '/' || pathname === '/index.html'){
   res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'});
   return fs.createReadStream(file).pipe(res);
 }
-  if(req.url==='/api/health'){return send(res,200,{ok:true,service:'monopoly-deal'});}
-  if(req.url==='/api-config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});return fs.createReadStream(path.join(__dirname,'www','api-config.js')).pipe(res);}
+  if(pathname==='/api/health'){return send(res,200,{ok:true,service:'monopoly-deal'});}
+  if(pathname==='/api-config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});return fs.createReadStream(path.join(__dirname,'www','api-config.js')).pipe(res);}
   if(req.url==='/api/create'&&req.method==='POST'){let b='';req.on('data',x=>b+=x);req.on('end',()=>{const data=JSON.parse(b||'{}'),code=crypto.randomBytes(4).toString('hex').toUpperCase();const r=newRoom(data.name,data.help);rooms.set(code,r);send(res,200,{code,player:0,token:r.players[0].token,state:view(r,0)});});return;}
   if(req.url==='/api/join'&&req.method==='POST'){let b='';req.on('data',x=>b+=x);req.on('end',()=>{const {code,name}=JSON.parse(b||'{}'),r=rooms.get(String(code||'').toUpperCase());if(!r)return send(res,404,{error:'Oda bulunamadı.'});if(r.started)return send(res,409,{error:'Oyun başlamış.'});r.players[1].name=name||'Oyuncu 2';r.players[1].token=crypto.randomBytes(24).toString('hex');r.players[1].hand=r.deck.splice(0,5);r.started=true;r.log.push(`${r.players[1].name} katıldı. ${r.players[0].name} başlıyor.`);send(res,200,{code:String(code).toUpperCase(),player:1,token:r.players[1].token,state:view(r,1)});});return;}
   const m=req.url.match(/^\/api\/(state|action)\/([A-F0-9]+)\/(\d)$/i);if(m){const [,op,code,ix]=m,r=rooms.get(code.toUpperCase()),idx=Number(ix);if(!r)return send(res,404,{error:'Oda bulunamadı.'});if(![0,1].includes(idx)||!r.players[idx].token||req.headers['x-player-token']!==r.players[idx].token)return send(res,401,{error:'Oturum doğrulanamadı. Odaya yeniden katıl.'});if(op==='state')return send(res,200,view(r,idx));let b='';req.on('data',x=>b+=x);req.on('end',()=>{try{

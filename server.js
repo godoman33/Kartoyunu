@@ -47,7 +47,19 @@ function beginPayment(room,pending){const actor=room.players[pending.actor],targ
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*'});res.end(JSON.stringify(data));}
 const server=http.createServer((req,res)=>{
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type'});return res.end();}
-  if(req.url==='/'||req.url==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return fs.createReadStream(path.join(__dirname,'www','index.html')).pipe(res);}
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+
+if(pathname === '/' || pathname === '/index.html'){
+  const file = path.join(__dirname, 'www', 'index.html');
+
+  if(!fs.existsSync(file)){
+    res.writeHead(500);
+    return res.end('index.html dosyasi bulunamadi');
+  }
+
+  res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'});
+  return fs.createReadStream(file).pipe(res);
+}
   if(req.url==='/api/health'){return send(res,200,{ok:true,service:'monopoly-deal'});}
   if(req.url==='/api-config.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});return fs.createReadStream(path.join(__dirname,'www','api-config.js')).pipe(res);}
   if(req.url==='/api/create'&&req.method==='POST'){let b='';req.on('data',x=>b+=x);req.on('end',()=>{const data=JSON.parse(b||'{}'),code=crypto.randomBytes(4).toString('hex').toUpperCase();const r=newRoom(data.name,data.help);rooms.set(code,r);send(res,200,{code,player:0,token:r.players[0].token,state:view(r,0)});});return;}

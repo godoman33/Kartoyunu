@@ -1,0 +1,8 @@
+{
+  "appId": "com.monopolydeal.evgame",
+  "appName": "Monopoly Deal",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

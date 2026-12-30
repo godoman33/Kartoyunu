@@ -1,10 +1,10 @@
-# Monopoly Deal – çevrimiçi + Android hazırlığı
+# BDAAGSIMOLI – çevrimiçi + Android hazırlığı
 
 ## Mevcut durum
 - Oyun kuralları ve oda yönetimi mevcut `server.js` içinde korunmuştur.
 - Tarayıcı arayüzü `www/index.html` içine alınmıştır.
 - Sunucu `/api/health` sağlık kontrolü sunar.
-- Oda kodları 8 karaktere çıkarılmıştır.
+- Oda kodları 6 karakterlidir.
 - Oda oluşturma/katılma sırasında oyuncuya özel rastgele oturum anahtarı verilir. Durum ve hamle isteklerinde `X-Player-Token` kontrol edilir.
 - İstemci API adresini `www/api-config.js` dosyasından alır.
 
@@ -26,7 +26,7 @@ Bu proje Render gibi Node.js destekleyen bir servise gönderilebilir. GitHub dep
 Önce sunucuyu internette yayınlayın. Ardından `www/api-config.js` dosyasını açıp şu satırı gerçek adresle değiştirin:
 
 ```js
-window.MONOPOLY_API_BASE = 'https://SENIN-SUNUCU-ADRESIN';
+window.BDAAGSIMOLI_API_BASE = 'https://SENIN-SUNUCU-ADRESIN';
 ```
 
 Sonra Android Studio ve Android SDK kurulu bir bilgisayarda:

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: monopoly-deal-online
+    name: bdaagsimoli-online
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev

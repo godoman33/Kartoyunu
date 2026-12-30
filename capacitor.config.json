@@ -1,6 +1,7 @@
+
 {
-  "appId": "com.monopolydeal.evgame",
-  "appName": "Monopoly Deal",
+  "appId": "com.bdaagsimoli.game",
+  "appName": "BDAAGSIMOLI",
   "webDir": "www",
   "android": {
     "allowMixedContent": false
